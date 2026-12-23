@@ -1,0 +1,6 @@
+name=LG Extended Plumbing - Storage Tanks
+id=LGEPStorageTanks
+description=Open rain collectors top up the closed collectors and drums plumbed into the same supply. The closed ones keep feeding your taps. Needs LG Extended Plumbing.
+require=LGExtendedPlumbing
+modversion=0.1.0
+versionMin=42.20.0
