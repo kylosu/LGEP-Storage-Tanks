@@ -13,4 +13,5 @@
 ### Internal
 
 - Added a Build 42 mod manifest that requires LG Extended Plumbing.
+- Licensed the mod under GPLv3.
 - Added a check that stops the mod if an LG Extended Plumbing update removes a function it needs.

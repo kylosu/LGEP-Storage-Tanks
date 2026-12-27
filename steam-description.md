@@ -26,11 +26,14 @@ A tank without power feeds only the taps on floors below it. Rain can taint a cl
 [*]Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3779561845]LG Extended Plumbing[/url].
 [*]Tanks must not be listed under [b]Containers the supply fills[/b] in the Extended Plumbing sandbox settings. If you plumbed one in while it was listed, disconnect it, take it off the list and plumb it in again.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3436537035]Useful Barrels[/url] is optional.
-[*]Adds no items or objects to your save.
+[*]You can add it to an existing save. It adds no items or objects.
+[*]I haven't tried it in multiplayer yet.
 [/list]
 
-[h2]Credits[/h2]
-LittleGroove created LG Extended Plumbing.
+[h2]Credits and license[/h2]
+LittleGroove created LG Extended Plumbing. The cover follows the layout of that mod's picture.
+
+Released under the GNU General Public License v3.0. Commercial use is allowed. Distributed modified versions must remain under GPLv3 and make corresponding source available as required by the license.
 
 [h2]Links[/h2]
 [url=https://ko-fi.com/I7L525WMJ6][img]https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white[/img][/url]

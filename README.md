@@ -32,7 +32,7 @@ A tank without power feeds only the taps on floors below it. Rain can taint a cl
 
 ## Log messages
 
-The mod writes to `%USERPROFILE%\Zomboid\console.txt` with the tag `[LGEPStorageTanks]`. The first line in each session says how many tanks it found. If it stops because of an error, the log says why.
+The mod writes to `%USERPROFILE%\Zomboid\console.txt` with the tag `[LGEPStorageTanks]`. It logs how many tanks it can use, and again whenever that number changes. The first line after loading often says 0, because the containers around you haven't loaded yet. If the mod stops because of an error, the log says why.
 
 ## Credits
 
@@ -40,7 +40,9 @@ LittleGroove created LG Extended Plumbing.
 
 ## License
 
-The project has no declared license.
+Released under the **GNU General Public License v3.0**. See [`LICENSE`](LICENSE) for the complete terms.
+
+Commercial use is allowed. Distributed modified versions must remain under GPLv3 and make corresponding source available as required by the license.
 
 ## Links
 

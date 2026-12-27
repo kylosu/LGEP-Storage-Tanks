@@ -1,0 +1,1 @@
+If a tank isn't filling, check the Extended Plumbing sandbox settings. Containers the supply fills must not list your closed collectors or drums. If you plumbed one in while it was listed, disconnect it, take it off the list and plumb it in again.
