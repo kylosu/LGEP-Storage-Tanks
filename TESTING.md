@@ -108,13 +108,13 @@ Add new results here, newest first, with this format:
 
 ### 2026-12-27 - Release scenarios
 
-- Version/environment: 0.1.0 before the poster and the `running:` log fix below, game 42.23.0, LGEP 3.3.1, Zomboid Dev Tests with only the required mods. Useful Barrels 5.0.3 for `drums`.
+- Version/environment: 0.1.0 as packaged (`10adc306d35f5247`), game 42.23.0, LGEP 3.3.1, Zomboid Dev Tests with only the required mods. Useful Barrels 5.0.3 for `drums`.
 - Actions: ran `tanks` and `drums`.
 - Expected: every case passes, with no errors naming the mod.
 - Observed: all nine `tanks` cases and the `drums` case passed. Water lost and gained matched in every transfer. The sink read 250 L before and after the move, and using 5 L took it from the closed tank.
-- Evidence: runs `20261227-113456-tanks-s1` and `20261227-113633-drums-s1`.
+- Evidence: runs `20261227-114849-tanks-s1` and `20261227-115740-drums-s1`.
 - Status: Passed
-- Follow-up: the lifecycle scenario is still pending. The first pass runs before nearby containers load, so the first `running:` line can say 0 tanks. The mod now logs again when the count changes, and the final build still needs a rerun.
+- Follow-up: the lifecycle scenario is still pending. The first pass runs before nearby containers load, so the first `running:` line can say 0 tanks. The mod now logs again when the count changes, and `tanks.same-floor-and-sink` checks it.
 
 ### 2026-12-23 - Same-floor transfer
 
