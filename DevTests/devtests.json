@@ -1,0 +1,8 @@
+{
+  "modDir": "../Contents/mods/LGEPStorageTanks",
+  "packageDir": "../Contents",
+  "runAll": ["tanks"],
+  "modSets": { "default": [], "drums": ["UsefulBarrels"] },
+  "failOnModErrors": true,
+  "allowedErrors": []
+}

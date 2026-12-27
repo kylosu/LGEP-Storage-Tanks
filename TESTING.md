@@ -1,6 +1,6 @@
 # LG Extended Plumbing - Storage Tanks Testing
 
-Updated through: 0.1.0 on 2026-12-23
+Updated through: 0.1.0 on 2026-12-27
 
 ## Agent read route
 
@@ -14,7 +14,17 @@ List scenarios with `rg "^## " TESTING.md`. Pick them from [Test tiers](#test-ti
 - The copy in `%USERPROFILE%\Zomboid\mods\LGEPStorageTanks` matches `Contents\mods\LGEPStorageTanks`. Restart the game after copying.
 - Results are in `%USERPROFILE%\Zomboid\console.txt`. Search for `[LGEPStorageTanks]`.
 
-There are no automated tests. Every scenario is a manual check in game.
+`DevTests/` runs most scenarios with Zomboid Dev Tests, in a throwaway world that leaves saves alone. Close the game first.
+
+```powershell
+python E:/Coding/Templates/tools/zomboid-dev-tests/pztest.py --config DevTests/devtests.json run tanks
+```
+
+```powershell
+python E:/Coding/Templates/tools/zomboid-dev-tests/pztest.py --config DevTests/devtests.json run drums --set drums
+```
+
+`drums` needs Useful Barrels. `page-shots` captures the Workshop picture. The lifecycle scenario is a manual check in game.
 
 ## Test tiers
 
@@ -35,13 +45,15 @@ There are no automated tests. Every scenario is a manual check in game.
 - Preconditions: one open collector holding water and one closed collector with room, both on the same roof and plumbed into the same house, with a plumbed sink on the floor below. No rain.
 - Actions: note both amounts and what the sink reads. Wait ten in-game minutes, then check again. Drain the open collector and use the sink.
 - Expected: the log reports `running:` with one tank, then `moved`. The tank gains what the collector lost. The sink's total doesn't change, and it still works once the open collector is empty.
-- Status: Partially passed on 2026-12-23. The log shows the transfer, but not the floors or the sink. See [Result recording](#result-recording).
+- Automated: `tanks.same-floor-and-sink`, `tanks.full-and-several`
+- Status: Passed on 2026-12-27
 
 ## Height and power test
 
 - Preconditions: a full open collector and a tank with room for all of its water, on different floors of one house.
 - Actions: run each row below for at least two passes.
-- Status: Pending
+- Automated: `tanks.lower-floor-no-power`, `tanks.lower-floor-power`, `tanks.higher-floor-no-power`, `tanks.higher-floor-power`
+- Status: Passed on 2026-12-27
 
 | Tank | Power | Expected |
 | --- | --- | --- |
@@ -55,14 +67,16 @@ There are no automated tests. Every scenario is a manual check in game.
 - Preconditions: a working same-floor setup.
 - Actions: add each of these in turn: a sealed drum, an unplumbed closed collector, a closed collector holding another liquid, an open collector marked as reserve.
 - Expected: none of the first three gains water, and the reserve collector loses none.
-- Status: Pending
+- Automated: `tanks.skipped-containers`, `tanks.listed-as-filled`, `drums.sealed-and-unscrewed`
+- Status: Passed on 2026-12-27
 
 ## Separate supplies test
 
 - Preconditions: a house with a plumbed open collector, and a plumbed tank that isn't part of that house or its pipes.
 - Actions: wait at least two passes.
 - Expected: the house collector loses nothing to that tank.
-- Status: Pending
+- Automated: `tanks.separate-supplies`, with a tank in the next house and one in the yard
+- Status: Passed on 2026-12-27
 
 ## Lifecycle test
 
@@ -91,6 +105,16 @@ Add new results here, newest first, with this format:
 - Status: Passed | Failed | Blocked | Pending | Partially passed
 - Follow-up:
 ~~~
+
+### 2026-12-27 - Release scenarios
+
+- Version/environment: 0.1.0 before the poster and the `running:` log fix below, game 42.23.0, LGEP 3.3.1, Zomboid Dev Tests with only the required mods. Useful Barrels 5.0.3 for `drums`.
+- Actions: ran `tanks` and `drums`.
+- Expected: every case passes, with no errors naming the mod.
+- Observed: all nine `tanks` cases and the `drums` case passed. Water lost and gained matched in every transfer. The sink read 250 L before and after the move, and using 5 L took it from the closed tank.
+- Evidence: runs `20261227-113456-tanks-s1` and `20261227-113633-drums-s1`.
+- Status: Passed
+- Follow-up: the lifecycle scenario is still pending. The first pass runs before nearby containers load, so the first `running:` line can say 0 tanks. The mod now logs again when the count changes, and the final build still needs a rerun.
 
 ### 2026-12-23 - Same-floor transfer
 
