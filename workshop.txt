@@ -1,5 +1,5 @@
 version=1
-title=LG Extended Plumbing - Storage Tanks
+title=Extended Plumbing Storage Tanks
 description=Keep spare water behind closed lids and still have it come out of your kitchen tap.
 description=
 description=In LG Extended Plumbing, a container either feeds the house or gets filled by it. A closed collector can't catch rain, so once it runs dry it stays dry. With this add-on, your open rain collectors refill the closed ones, and both keep feeding your taps.
