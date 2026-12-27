@@ -15,7 +15,7 @@ local NEEDED = {
 }
 
 local disabled = false
-local announced = false
+local reportedTanks = nil
 
 local function disable(why)
 	disabled = true
@@ -121,8 +121,9 @@ local function fillTanks(EP)
 			tanks[#tanks + 1] = { object = object, x = pos.x, y = pos.y, z = pos.z }
 		end
 	end)
-	if not announced then
-		announced = true
+	-- Not once per session: the first pass runs before the containers around the player have loaded.
+	if #tanks ~= reportedTanks then
+		reportedTanks = #tanks
 		print(TAG .. ("running: %d collectors known, %d usable as storage tanks"):format(collectors, #tanks))
 	end
 	if #tanks == 0 then return end
